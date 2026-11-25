@@ -11,7 +11,6 @@
 #include <stdlib.h>
 #include <string.h>
 #include <ctype.h>
-#include <errno.h>
 
 /* Constants */
 #define DATA_FILE "students.txt"
@@ -333,10 +332,11 @@ double coursePercent(const struct Course *course)
     return course->marks * 100.0 / course->maxMarks;
 }
 
-/* Returns 1 when the course is passed: marks are at least 50% of the maximum. */
+/* Returns 1 when the course is passed: marks are at least half of the maximum.
+   We compare marks * 2 with max marks, so no rounding from a division can change the answer. */
 int coursePassed(const struct Course *course)
 {
-    return coursePercent(course) >= PASS_PERCENT;
+    return course->marks * 2 >= course->maxMarks;
 }
 
 /* ------------------------------------------------------------------ */
@@ -363,6 +363,22 @@ int calculateAverage(const struct Student *student, double *average)
     return 1;
 }
 
+/* Returns 1 when the student passes overall: total marks are at least half of total max marks.
+   Call it only for a student who has courses. */
+int studentPassed(const struct Student *student)
+{
+    double totalMarks = 0;
+    double totalMax = 0;
+    int i;
+
+    for (i = 0; i < student->courseCount; i++)
+    {
+        totalMarks = totalMarks + student->courses[i].marks;
+        totalMax = totalMax + student->courses[i].maxMarks;
+    }
+    return totalMarks * 2 >= totalMax;
+}
+
 /* Writes the average as "xx.xx%" or "N/A" into text. */
 void formatAverage(const struct Student *student, char *text, int size)
 {
@@ -382,14 +398,23 @@ void formatAverage(const struct Student *student, char *text, int size)
 /* Adding records in memory                                           */
 /* ------------------------------------------------------------------ */
 
-/* Adds one student at the end of the list. realloc may move the list, so we get its address. Returns 0 if memory runs out. */
+/* Adds one student at the end of the list. The first student is allocated with malloc,
+   later ones grow the list with realloc (which may move it). Returns 0 if memory runs out. */
 int addStudent(struct Student **students, int *count, int id, const char *firstName,
                const char *lastName, const char *programme, int year)
 {
     struct Student *bigger;
+    struct Student *list;
     struct Student *newStudent;
 
-    bigger = realloc(*students, (*count + 1) * sizeof(struct Student));
+    if (*count == 0)
+    {
+        bigger = malloc(sizeof(struct Student));
+    }
+    else
+    {
+        bigger = realloc(*students, (*count + 1) * sizeof(struct Student));
+    }
     if (bigger == NULL)
     {
         printf("ERROR: out of memory\n");
@@ -397,7 +422,8 @@ int addStudent(struct Student **students, int *count, int id, const char *firstN
     }
     *students = bigger;
 
-    newStudent = &(*students)[*count];
+    list = *students;
+    newStudent = &list[*count];
     newStudent->id = id;
     strcpy(newStudent->firstName, firstName);
     strcpy(newStudent->lastName, lastName);
@@ -409,14 +435,22 @@ int addStudent(struct Student **students, int *count, int id, const char *firstN
     return 1;
 }
 
-/* Adds one course to a student with realloc. Returns 0 if memory runs out. */
+/* Adds one course to a student. The first course is allocated with malloc,
+   later ones grow the array with realloc. Returns 0 if memory runs out. */
 int addCourseToStudent(struct Student *student, const char *code, const char *name,
                        double marks, double maxMarks)
 {
     struct Course *bigger;
     struct Course *newCourse;
 
-    bigger = realloc(student->courses, (student->courseCount + 1) * sizeof(struct Course));
+    if (student->courseCount == 0)
+    {
+        bigger = malloc(sizeof(struct Course));
+    }
+    else
+    {
+        bigger = realloc(student->courses, (student->courseCount + 1) * sizeof(struct Course));
+    }
     if (bigger == NULL)
     {
         printf("ERROR: out of memory\n");
@@ -602,6 +636,7 @@ void deleteStudent(struct Student **students, int *count)
     int yes;
     int i;
     struct Student *smaller;
+    struct Student *list;
 
     if (!askWholeNumber("Student ID: ", "Student ID", 1, MAX_ID, &id))
     {
@@ -623,10 +658,11 @@ void deleteStudent(struct Student **students, int *count)
         return;
     }
 
-    free((*students)[index].courses);
+    list = *students;
+    free(list[index].courses);
     for (i = index; i < *count - 1; i++)
     {
-        (*students)[i] = (*students)[i + 1];
+        list[i] = list[i + 1];
     }
     (*count)--;
 
@@ -1049,7 +1085,7 @@ void generateReport(const struct Student *students, int count)
         {
             withCourses++;
             sumOfAverages = sumOfAverages + average;
-            if (average >= PASS_PERCENT)
+            if (studentPassed(&students[i]))
             {
                 passing++;
             }
@@ -1146,7 +1182,7 @@ int saveStudents(const struct Student *students, int count)
                 students[i].lastName, students[i].programme, students[i].year, students[i].courseCount);
         for (j = 0; j < students[i].courseCount; j++)
         {
-            fprintf(file, "C|%s|%s|%.6f|%.6f\n", students[i].courses[j].code, students[i].courses[j].name,
+            fprintf(file, "C|%s|%s|%.10g|%.10g\n", students[i].courses[j].code, students[i].courses[j].name,
                     students[i].courses[j].marks, students[i].courses[j].maxMarks);
         }
     }
@@ -1247,6 +1283,7 @@ int loadCourseLine(char *fields[], struct Student *student)
 void loadStudents(struct Student **students, int *count)
 {
     FILE *file;
+    struct Student *list;
     char line[LINE_SIZE];
     char *fields[MAX_FIELDS];
     int fieldCount;
@@ -1258,14 +1295,7 @@ void loadStudents(struct Student **students, int *count)
     file = fopen(DATA_FILE, "r");
     if (file == NULL)
     {
-        if (errno == ENOENT)
-        {
-            printf("No data file found, starting with no records.\n");
-        }
-        else
-        {
-            printf("ERROR: cannot read %s\n", DATA_FILE);
-        }
+        printf("No data file found, starting with no records.\n");
         return;
     }
 
@@ -1287,7 +1317,8 @@ void loadStudents(struct Student **students, int *count)
         }
         else if (strcmp(fields[0], "C") == 0 && fieldCount == 5 && *count > 0 && added < declared)
         {
-            good = loadCourseLine(fields, &(*students)[*count - 1]);
+            list = *students;
+            good = loadCourseLine(fields, &list[*count - 1]);
             if (good)
             {
                 added++;
