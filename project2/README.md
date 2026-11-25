@@ -19,6 +19,21 @@ bash system_monitor.sh
 
 It needs `top`, `ps`, `free`, `df` and `uptime`, which come with the `procps` and `coreutils` packages on Ubuntu. macOS does not have `free` or `top -bn1`, so the script runs on Linux only.
 
+## Screenshots
+
+Taken in a real Ubuntu 24.04 terminal, running as a normal user.
+
+| Screen | Shows |
+|---|---|
+| ![System information](screenshots/1_system_info.jpg) | Option 1: hostname, OS, kernel, uptime, date and time |
+| ![CPU](screenshots/2_cpu.jpg) | Option 2: CPU usage and the busiest processes, threshold 80% |
+| ![Memory](screenshots/3_memory.jpg) | Option 3: memory in MB, usage 12% and a WARNING above the 10% threshold |
+| ![Disk](screenshots/4_disk.jpg) | Option 4: disk space per filesystem and WARNING lines at the 2% threshold |
+| ![Process search](screenshots/5_process_search.jpg) | Option 5: the top 15 processes, then a search by name for `sleep` |
+| ![Terminate](screenshots/6_terminate.jpg) | Option 6: a root process refused with Permission denied, then the user's own process terminated after `y` |
+| ![Health report](screenshots/7_health_report.jpg) | Option 7: the timestamped report file it wrote |
+| ![Activity log](screenshots/8_activity_log.jpg) | Option 8: the activity log with INFO, WARNING and ERROR lines |
+
 ## Script structure
 
 The script starts with its settings: the log file path (`activity.log` next to the script) and the list of protected process names. Then come small helper functions, then one function per menu option, then `show_menu` and `main`. `main` runs a `while` loop that prints the menu, reads a choice and calls the matching function through a `case` statement. Option 10, or the end of input, prints `Goodbye.` and exits.
