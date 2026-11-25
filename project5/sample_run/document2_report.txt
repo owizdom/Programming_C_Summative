@@ -1,0 +1,8 @@
+===== DOCUMENT ANALYSIS REPORT =====
+Input File: document2.txt
+Search Keyword: IoT
+Total Lines Processed: 26
+Total Keyword Occurrences: 5
+Number of Matching Lines: 4
+Matching Line Numbers: 5, 14, 23, 26
+Processing Status: SUCCESS

@@ -1,0 +1,61 @@
+$ ./document_analyzer "IoT" document1.txt document2.txt document3.txt
+===== MULTI-THREADED DOCUMENT ANALYZER =====
+
+Search Keyword: IoT
+Number of Input Files: 3
+
+[Main] Created thread 1 for document1.txt
+[Main] Created thread 2 for document2.txt
+[Main] Created thread 3 for document3.txt
+[Thread 1] Processing document1.txt ...
+[Thread 1] Successfully processed document1.txt
+[Thread 2] Processing document2.txt ...
+[Thread 3] Processing document3.txt ...
+[Thread 2] Successfully processed document2.txt
+[Thread 3] Successfully processed document3.txt
+
+===== PROCESSING SUMMARY =====
+
+document1.txt: Completed
+document2.txt: Completed
+document3.txt: Completed
+
+All processing tasks completed.
+Reports generated successfully.
+(exit code 0)
+
+$ ./document_analyzer "iot" document3.txt missing.txt
+===== MULTI-THREADED DOCUMENT ANALYZER =====
+
+Search Keyword: iot
+Number of Input Files: 2
+
+[Main] Created thread 1 for document3.txt
+[Thread 1] Processing document3.txt ...
+[Main] Created thread 2 for missing.txt
+[Thread 2] Processing missing.txt ...
+[Thread 2] ERROR: cannot open missing.txt
+[Thread 1] Successfully processed document3.txt
+
+===== PROCESSING SUMMARY =====
+
+document3.txt: Completed
+missing.txt: Failed (cannot open file)
+
+All processing tasks completed.
+1 of 2 files failed. Check the reports for details.
+(exit code 1)
+
+$ cat missing_report.txt
+===== DOCUMENT ANALYSIS REPORT =====
+Input File: missing.txt
+Search Keyword: iot
+Total Lines Processed: 0
+Total Keyword Occurrences: 0
+Number of Matching Lines: 0
+Matching Line Numbers: None
+Processing Status: FAILED: cannot open input file
+
+$ ./document_analyzer "IoT"
+Usage: ./document_analyzer <keyword> <file1> [file2 ...]
+(exit code 1)
