@@ -111,20 +111,25 @@ int parseDecimal(const char *text, double *number)
     return 1;
 }
 
-/* Checks a text: not empty or only spaces, no '|' and it fits in an array of this size. */
-int isGoodText(const char *text, int size)
+/* Returns 1 if the text has only spaces (or nothing at all). */
+int isBlank(const char *text)
 {
     int i;
-    int onlySpaces = 1;
 
     for (i = 0; text[i] != '\0'; i++)
     {
         if (!isspace((unsigned char)text[i]))
         {
-            onlySpaces = 0;
+            return 0;
         }
     }
-    if (onlySpaces)
+    return 1;
+}
+
+/* Checks a text: not empty, no '|' and it fits in an array of this size. */
+int isGoodText(const char *text, int size)
+{
+    if (text[0] == '\0')
     {
         return 0;
     }
@@ -145,10 +150,10 @@ int isGoodQuantity(long quantity)
     return quantity >= 1 && quantity <= MAX_QUANTITY;
 }
 
-/* Checks a unit price: at least 0.01 (one cent) and at most the biggest allowed. A nan fails too. */
+/* Checks a unit price: above 0 and at most the biggest allowed. A nan fails too. */
 int isGoodPrice(double price)
 {
-    return price >= 0.01 && price <= MAX_PRICE;
+    return price > 0 && price <= MAX_PRICE;
 }
 
 /* Returns 1 if the year is a leap year. */
@@ -232,7 +237,7 @@ int askText(const char *prompt, const char *label, char *result, int size)
     {
         return 0;
     }
-    if (!isGoodText(line, size))
+    if (isBlank(line) || !isGoodText(line, size))
     {
         printf("ERROR: %s must not be empty, must not contain '|' and must have at most %d characters\n",
                label, size - 1);
@@ -291,7 +296,7 @@ int askPrice(double *result)
     }
     if (!parseDecimal(line, result) || !isGoodPrice(*result))
     {
-        printf("ERROR: Unit price must be greater than 0 (at least 0.01, at most %d)\n", MAX_PRICE);
+        printf("ERROR: Unit price must be greater than 0 (at most %d)\n", MAX_PRICE);
         return 0;
     }
     return 1;
@@ -553,7 +558,8 @@ int makeRoom(struct Transaction **list, int count, int *capacity)
 }
 
 /* Rounds an amount to whole cents. 3 x 8.95 is 26.849999... inside the computer, and this
-   makes it exactly 26.85, the same number the user sees and types in a search. */
+   makes it exactly 26.85, the number the user sees. The filter and the amount search compare
+   this rounded amount, so they agree with what is printed. The stored total is not rounded. */
 double roundToCents(double amount)
 {
     long long cents = (long long)(amount * 100 + 0.5);
@@ -568,7 +574,7 @@ void fillTransaction(struct Transaction *t, int id, const char *product, int qua
     strcpy(t->product, product);
     t->quantity = quantity;
     t->unitPrice = unitPrice;
-    t->total = roundToCents(quantity * unitPrice);
+    t->total = quantity * unitPrice;
     strcpy(t->date, date);
 }
 
@@ -806,7 +812,7 @@ void processSalesData(struct Transaction *list, int count)
 int isAboveAmount(struct Transaction *t, double number, char *text)
 {
     (void)text;
-    return t->total > number;
+    return roundToCents(t->total) > number;
 }
 
 /* Callback: 1 if the product name contains the text, ignoring upper/lower case. */
@@ -979,7 +985,7 @@ void searchByAmount(const struct Transaction *list, int count)
     printHeader();
     for (i = 0; i < count; i++)
     {
-        if (list[i].total >= minimum && list[i].total <= maximum)
+        if (roundToCents(list[i].total) >= minimum && roundToCents(list[i].total) <= maximum)
         {
             printRow(&list[i]);
             found++;
@@ -1161,8 +1167,9 @@ void generateReport(const struct Transaction *list, int count)
 /* ------------------------------------------------------------------ */
 
 /* Menu 10 and exit: writes all transactions to transactions.txt, one per line.
-   The unit price is written with up to 15 digits, so a typed price loads back the same. */
-void saveTransactions(const struct Transaction *list, int count)
+   The unit price is written with up to 15 digits, so a typed price loads back the same.
+   Returns 1 when the file was written. */
+int saveTransactions(const struct Transaction *list, int count)
 {
     FILE *file;
     int i;
@@ -1171,7 +1178,7 @@ void saveTransactions(const struct Transaction *list, int count)
     if (file == NULL)
     {
         printf("ERROR: cannot write %s\n", DATA_FILE);
-        return;
+        return 0;
     }
 
     for (i = 0; i < count; i++)
@@ -1183,9 +1190,34 @@ void saveTransactions(const struct Transaction *list, int count)
     if (fclose(file) != 0)
     {
         printf("ERROR: cannot write %s\n", DATA_FILE);
-        return;
+        return 0;
     }
     printf("Records saved to %s\n", DATA_FILE);
+    return 1;
+}
+
+/* Menu 10: saves the transactions. If transactions.txt could not be read at the start,
+   it asks first, because saving replaces everything that is in that file. */
+void saveMenu(const struct Transaction *list, int count, int *fileReadable)
+{
+    int yes;
+
+    if (*fileReadable == 0)
+    {
+        if (!askConfirm("transactions.txt could not be read. Replace it with the records in memory? (y/n): ", &yes))
+        {
+            return;
+        }
+        if (!yes)
+        {
+            printf("Cancelled.\n");
+            return;
+        }
+    }
+    if (saveTransactions(list, count))
+    {
+        *fileReadable = 1;
+    }
 }
 
 /* Splits a line at every '|' (the '|' becomes an end of string). Returns the number of fields. */
@@ -1318,25 +1350,28 @@ int loadTransactions(struct Transaction **list, int *count, int *capacity)
     return 1;
 }
 
-/* Menu 11: after a y/n question, loads the saved transactions again. Unsaved changes are lost. */
-void reloadTransactions(struct Transaction **list, int *count, int *capacity)
+/* Menu 11: after a y/n question, loads the saved transactions again. Unsaved changes are lost.
+   Returns 1 when the file was loaded. */
+int reloadTransactions(struct Transaction **list, int *count, int *capacity)
 {
     int yes;
 
     if (!askConfirm("Load the saved transactions? Unsaved changes will be lost (y/n): ", &yes))
     {
-        return;
+        return 0;
     }
     if (!yes)
     {
         printf("Cancelled.\n");
-        return;
+        return 0;
     }
 
     if (readTransactionFile(list, count, capacity) != 1)
     {
         printf("ERROR: cannot read %s\n", DATA_FILE);
+        return 0;
     }
+    return 1;
 }
 
 #endif

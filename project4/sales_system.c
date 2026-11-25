@@ -60,10 +60,13 @@ int main(void)
             generateReport(list, count);
             break;
         case 10:
-            saveTransactions(list, count);
+            saveMenu(list, count, &fileReadable);
             break;
         case 11:
-            reloadTransactions(&list, &count, &capacity);
+            if (reloadTransactions(&list, &count, &capacity))
+            {
+                fileReadable = 1;
+            }
             break;
         default:
             /* 0 means exit, -1 means a bad choice that was already reported */
