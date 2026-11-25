@@ -8,7 +8,6 @@
  * report. The transactions are loaded from transactions.txt when the program
  * starts and saved when you exit.
  *
- *
  * All the functions are in sales_system.h. This file only has main().
  */
 

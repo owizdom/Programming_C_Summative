@@ -7,9 +7,6 @@
  * marks, search, sort, and print a performance report. The records are loaded
  * from students.txt when the program starts and saved when you exit.
  *
- * How to compile:
- *   gcc -Wall -Wextra -pedantic -std=c99 *.c -o student_records
- *
  * All the functions are in student_records.h. This file only has main().
  */
 
