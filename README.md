@@ -1,0 +1,14 @@
+# Programming C Summative
+
+Five projects: an Arduino occupancy monitor simulated in Tinkercad, a Linux system health monitor in bash, and three C programs built on structures, pointers, dynamic memory, function pointers, file handling and POSIX threads.
+
+## Projects
+
+| Project | Folder |
+|---|---|
+
+Each project folder has its code, a `README.md` with the documentation, and a `sample_run/` folder with the input and output of a real run.
+
+## Author
+
+Wisdom Okechukwu

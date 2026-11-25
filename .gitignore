@@ -1,0 +1,10 @@
+*.out
+*.dSYM/
+*.o
+.DS_Store
+student_records
+sales_system
+document_analyzer
+*_report.txt
+!project5/sample_run/*_report.txt
+reports/
