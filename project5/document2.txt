@@ -1,0 +1,26 @@
+Smart Cities
+
+A smart city uses technology and data to make life easier for the people who live there.
+Sensors in the streets count cars, measure air quality and listen for noise.
+The city collects this IoT data in one place and a small team studies it.
+
+Traffic
+Smart traffic lights change their timing when the road is busy.
+Parking sensors tell drivers where a free space is, which saves fuel and time.
+Buses carry GPS units, so passengers see on their phones when the next bus arrives.
+
+Energy and water
+Street lights dim when nobody is near and brighten when someone walks past.
+Smart meters show every home how much electricity it uses, and IoT leak detectors
+find broken water pipes before the road is flooded.
+
+Waste
+Bins with a fill sensor call the truck only when they are full.
+Fewer trips mean less fuel, less noise and cleaner streets.
+
+Safety
+Cameras and emergency buttons help the police and the ambulance arrive faster.
+Citizens must still be protected: IOT systems collect personal data, so the city needs strict privacy rules.
+
+Kigali, Singapore and Barcelona are often named as examples of smart cities.
+Each of them started small, with one iot pilot project, and then the IoT sensors grew step by step.

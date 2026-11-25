@@ -1,0 +1,24 @@
+Introduction to the Internet of Things
+
+The IoT connects everyday objects to the internet so they can send and receive data.
+A typical IoT device has a sensor, a small processor and a way to talk to the network.
+Temperature sensors, door locks and water meters are all examples of IoT devices.
+Some people write it as iot, others as IOT, but it means the same thing.
+
+How an IoT system is built
+Every IoT system has four parts: the device, the connection, the cloud and the user.
+The device collects data. The connection carries it. The cloud stores and analyses it.
+Wi-Fi, Bluetooth, LoRa and cellular networks are the common ways to connect.
+A gateway often sits between many small devices and the internet.
+
+Benefits
+IoT saves energy because lights and heating switch on only when needed.
+IoT in farming tells a farmer when the soil is too dry.
+IoT in factories warns the team before a machine breaks down.
+
+Challenges
+Security is the biggest problem: a weak password on one device can open the whole network.
+Updates must reach thousands of devices, and many of them are far away.
+Batteries must last for years, so the software has to use very little power.
+
+The future of IoT looks bright, and every year there are more connected devices than the year before.

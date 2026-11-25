@@ -1,0 +1,23 @@
+Embedded Systems
+
+An embedded system is a small computer built into a larger machine to do one job.
+A washing machine, a car engine controller and a pacemaker all contain one.
+Most embedded systems run for years without anyone touching them.
+
+The hardware
+The heart of the system is a microcontroller: a processor, some memory and input pins on one chip.
+Arduino boards and the ESP32 are popular choices for students.
+Sensors feed numbers into the pins, and the program turns outputs such as LEDs and motors on or off.
+
+The software
+Embedded software is usually written in C because it is fast and uses little memory.
+The program often runs in an endless loop: read the inputs, decide, set the outputs, repeat.
+Timing matters, so programmers use timers and interrupts instead of long waits.
+A real-time operating system can run several tasks and still answer on time.
+
+Limits
+Memory is measured in kilobytes, not gigabytes.
+There is often no screen and no keyboard, so debugging is done with LEDs or a serial port.
+A bug cannot be fixed by restarting the program when the device sits inside a wall.
+
+Many embedded boards now have Wi-Fi, which is how they become part of the IoT.
