@@ -21,18 +21,18 @@ It needs `top`, `ps`, `free`, `df` and `uptime`, which come with the `procps` an
 
 ## Screenshots
 
-Taken in a real Ubuntu 24.04 terminal, running as a normal user.
+Taken in a real Ubuntu 24.04 terminal as a normal user, one menu option per screen.
 
 | Screen | Shows |
 |---|---|
-| ![System information](screenshots/1_system_info.jpg) | Option 1: hostname, OS, kernel, uptime, date and time |
-| ![CPU](screenshots/2_cpu.jpg) | Option 2: CPU usage and the busiest processes, threshold 80% |
-| ![Memory](screenshots/3_memory.jpg) | Option 3: memory in MB, usage 12% and a WARNING above the 10% threshold |
-| ![Disk](screenshots/4_disk.jpg) | Option 4: disk space per filesystem and WARNING lines at the 2% threshold |
-| ![Process search](screenshots/5_process_search.jpg) | Option 5: the top 15 processes, then a search by name for `sleep` |
-| ![Terminate](screenshots/6_terminate.jpg) | Option 6: a root process refused with Permission denied, then the user's own process terminated after `y` |
-| ![Health report](screenshots/7_health_report.jpg) | Option 7: the timestamped report file it wrote |
-| ![Activity log](screenshots/8_activity_log.jpg) | Option 8: the activity log with INFO, WARNING and ERROR lines |
+| ![System information](screenshots/1_system_info.png) | Option 1: hostname, OS, kernel, uptime, date and time |
+| ![CPU](screenshots/2_cpu.png) | Option 2: CPU usage and the busiest processes, threshold 80% |
+| ![Memory](screenshots/3_memory.png) | Option 3: memory in MB, the usage percentage and a WARNING above the 10% threshold |
+| ![Disk](screenshots/4_disk.png) | Option 4: disk space per filesystem and WARNING lines at the 2% threshold |
+| ![Process search](screenshots/5_process_search.png) | Option 5: the top 15 processes, then a search by name for `sleep` |
+| ![Terminate](screenshots/6_terminate.png) | Option 6: PID 1 refused as protected, a root process refused with Permission denied, then the user's own process terminated after `y` |
+| ![Health report](screenshots/7_health_report.png) | Option 7: the report saved to `./reports`, then the top of the timestamped report file |
+| ![Activity log](screenshots/8_activity_log.png) | Option 8: the activity log with INFO, WARNING and ERROR lines |
 
 ## Script structure
 
