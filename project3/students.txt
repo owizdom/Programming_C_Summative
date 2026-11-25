@@ -1,0 +1,26 @@
+S|1001|Amina|Hassan|Computer Science|2|3
+C|CS101|Intro to C|45|50
+C|MA101|Calculus|70|100
+C|PH101|Mechanics|33|40
+S|1002|Brian|Otieno|Computer Science|3|2
+C|CS101|Intro to C|20|50
+C|CS201|Data Structures|38|100
+S|1003|Carla|Mendes|Mathematics|1|2
+C|MA101|Calculus|88|100
+C|MA102|Algebra|91|100
+S|1004|David|Kim|Mathematics|2|3
+C|MA101|Calculus|52|100
+C|MA102|Algebra|47|100
+C|CS101|Intro to C|30|50
+S|1005|Esther|Nwosu|Physics|4|2
+C|PH101|Mechanics|18|40
+C|PH201|Optics|55|80
+S|1006|Farid|Rahman|Physics|1|0
+S|1007|Grace|Mwangi|Biology|3|4
+C|BI101|Cell Biology|64|100
+C|BI102|Genetics|71.5|100
+C|CH101|Chemistry|40|100
+C|CS101|Intro to C|41|50
+S|1008|Hannah|Brooks|Biology|2|2
+C|BI101|Cell Biology|49|100
+C|CH101|Chemistry|35|100
