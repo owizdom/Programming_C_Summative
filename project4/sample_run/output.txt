@@ -1,0 +1,938 @@
+$ ./sales_system
+Loaded 12 records from transactions.txt.
+
+===== SALES TRANSACTION MANAGEMENT SYSTEM =====
+
+1. Add New Transaction
+2. Display All Transactions
+3. Update Transaction
+4. Delete Transaction
+5. Process Sales Data
+6. Filter Transactions (Callbacks)
+7. Search Transactions
+8. Sort Transactions
+9. Generate Sales Report
+10. Save Transactions
+11. Load Transactions
+0. Exit
+Enter your choice: 2
+ID      Product                Quantity   Unit Price          Total  Date
+1       Notebook                     10         3.75          37.50  2026-11-02
+2       Ballpoint Pen                25         0.75          18.75  2026-11-02
+3       Stapler                       2        12.99          25.98  2026-11-04
+4       Notebook                      6         3.75          22.50  2026-11-05
+5       Marker Set                    3         8.95          26.85  2026-11-09
+6       Ballpoint Pen                40         0.75          30.00  2026-11-10
+7       Desk Lamp                     1        24.99          24.99  2026-11-12
+8       Ruler                        15         1.15          17.25  2026-11-13
+9       Notebook                     12         3.75          45.00  2026-11-16
+10      Marker Set                    2         8.95          17.90  2026-11-18
+11      Pencil Case                   4         5.99          23.96  2026-11-20
+12      Ballpoint Pen                30         0.75          22.50  2026-11-23
+
+===== SALES TRANSACTION MANAGEMENT SYSTEM =====
+
+1. Add New Transaction
+2. Display All Transactions
+3. Update Transaction
+4. Delete Transaction
+5. Process Sales Data
+6. Filter Transactions (Callbacks)
+7. Search Transactions
+8. Sort Transactions
+9. Generate Sales Report
+10. Save Transactions
+11. Load Transactions
+0. Exit
+Enter your choice: 1
+Transaction ID: 13
+Product name: Glue Stick
+Quantity: 8
+Unit price: 1.20
+Date (YYYY-MM-DD): 2026-11-24
+Transaction 13 added.
+
+===== SALES TRANSACTION MANAGEMENT SYSTEM =====
+
+1. Add New Transaction
+2. Display All Transactions
+3. Update Transaction
+4. Delete Transaction
+5. Process Sales Data
+6. Filter Transactions (Callbacks)
+7. Search Transactions
+8. Sort Transactions
+9. Generate Sales Report
+10. Save Transactions
+11. Load Transactions
+0. Exit
+Enter your choice: 1
+Transaction ID: 13
+ERROR: Transaction ID 13 already exists
+
+===== SALES TRANSACTION MANAGEMENT SYSTEM =====
+
+1. Add New Transaction
+2. Display All Transactions
+3. Update Transaction
+4. Delete Transaction
+5. Process Sales Data
+6. Filter Transactions (Callbacks)
+7. Search Transactions
+8. Sort Transactions
+9. Generate Sales Report
+10. Save Transactions
+11. Load Transactions
+0. Exit
+Enter your choice: 1
+Transaction ID: 14
+Product name: Eraser
+Quantity: 0
+ERROR: Quantity must be greater than 0 (whole number, at most 1000000)
+
+===== SALES TRANSACTION MANAGEMENT SYSTEM =====
+
+1. Add New Transaction
+2. Display All Transactions
+3. Update Transaction
+4. Delete Transaction
+5. Process Sales Data
+6. Filter Transactions (Callbacks)
+7. Search Transactions
+8. Sort Transactions
+9. Generate Sales Report
+10. Save Transactions
+11. Load Transactions
+0. Exit
+Enter your choice: 1
+Transaction ID: 14
+Product name: Eraser
+Quantity: 5
+Unit price: -2
+ERROR: Unit price must be greater than 0 (at most 1000000)
+
+===== SALES TRANSACTION MANAGEMENT SYSTEM =====
+
+1. Add New Transaction
+2. Display All Transactions
+3. Update Transaction
+4. Delete Transaction
+5. Process Sales Data
+6. Filter Transactions (Callbacks)
+7. Search Transactions
+8. Sort Transactions
+9. Generate Sales Report
+10. Save Transactions
+11. Load Transactions
+0. Exit
+Enter your choice: 1
+Transaction ID: 14
+Product name: Eraser
+Quantity: 5
+Unit price: 0.50
+Date (YYYY-MM-DD): 2026-02-30
+ERROR: Invalid date
+
+===== SALES TRANSACTION MANAGEMENT SYSTEM =====
+
+1. Add New Transaction
+2. Display All Transactions
+3. Update Transaction
+4. Delete Transaction
+5. Process Sales Data
+6. Filter Transactions (Callbacks)
+7. Search Transactions
+8. Sort Transactions
+9. Generate Sales Report
+10. Save Transactions
+11. Load Transactions
+0. Exit
+Enter your choice: 1
+Transaction ID: 14
+Product name: Eraser
+Quantity: 5
+Unit price: 0.50
+Date (YYYY-MM-DD): 2024-02-29
+Transaction 14 added.
+
+===== SALES TRANSACTION MANAGEMENT SYSTEM =====
+
+1. Add New Transaction
+2. Display All Transactions
+3. Update Transaction
+4. Delete Transaction
+5. Process Sales Data
+6. Filter Transactions (Callbacks)
+7. Search Transactions
+8. Sort Transactions
+9. Generate Sales Report
+10. Save Transactions
+11. Load Transactions
+0. Exit
+Enter your choice: 3
+Transaction ID: 14
+Product name: Eraser
+Quantity: 6
+Unit price: 0.50
+Date (YYYY-MM-DD): 2026-11-24
+Transaction 14 updated.
+
+===== SALES TRANSACTION MANAGEMENT SYSTEM =====
+
+1. Add New Transaction
+2. Display All Transactions
+3. Update Transaction
+4. Delete Transaction
+5. Process Sales Data
+6. Filter Transactions (Callbacks)
+7. Search Transactions
+8. Sort Transactions
+9. Generate Sales Report
+10. Save Transactions
+11. Load Transactions
+0. Exit
+Enter your choice: 3
+Transaction ID: 99
+ERROR: Transaction 99 not found
+
+===== SALES TRANSACTION MANAGEMENT SYSTEM =====
+
+1. Add New Transaction
+2. Display All Transactions
+3. Update Transaction
+4. Delete Transaction
+5. Process Sales Data
+6. Filter Transactions (Callbacks)
+7. Search Transactions
+8. Sort Transactions
+9. Generate Sales Report
+10. Save Transactions
+11. Load Transactions
+0. Exit
+Enter your choice: 5
+1. Total revenue
+2. Average transaction value
+3. Highest-value transaction
+4. Lowest-value transaction
+5. Total units sold
+Choose an operation (1-5): 1
+Total revenue: 325.78
+
+===== SALES TRANSACTION MANAGEMENT SYSTEM =====
+
+1. Add New Transaction
+2. Display All Transactions
+3. Update Transaction
+4. Delete Transaction
+5. Process Sales Data
+6. Filter Transactions (Callbacks)
+7. Search Transactions
+8. Sort Transactions
+9. Generate Sales Report
+10. Save Transactions
+11. Load Transactions
+0. Exit
+Enter your choice: 5
+1. Total revenue
+2. Average transaction value
+3. Highest-value transaction
+4. Lowest-value transaction
+5. Total units sold
+Choose an operation (1-5): 2
+Average transaction value: 23.27
+
+===== SALES TRANSACTION MANAGEMENT SYSTEM =====
+
+1. Add New Transaction
+2. Display All Transactions
+3. Update Transaction
+4. Delete Transaction
+5. Process Sales Data
+6. Filter Transactions (Callbacks)
+7. Search Transactions
+8. Sort Transactions
+9. Generate Sales Report
+10. Save Transactions
+11. Load Transactions
+0. Exit
+Enter your choice: 5
+1. Total revenue
+2. Average transaction value
+3. Highest-value transaction
+4. Lowest-value transaction
+5. Total units sold
+Choose an operation (1-5): 3
+Highest-value transaction: ID 9, Notebook, 45.00
+
+===== SALES TRANSACTION MANAGEMENT SYSTEM =====
+
+1. Add New Transaction
+2. Display All Transactions
+3. Update Transaction
+4. Delete Transaction
+5. Process Sales Data
+6. Filter Transactions (Callbacks)
+7. Search Transactions
+8. Sort Transactions
+9. Generate Sales Report
+10. Save Transactions
+11. Load Transactions
+0. Exit
+Enter your choice: 5
+1. Total revenue
+2. Average transaction value
+3. Highest-value transaction
+4. Lowest-value transaction
+5. Total units sold
+Choose an operation (1-5): 4
+Lowest-value transaction: ID 14, Eraser, 3.00
+
+===== SALES TRANSACTION MANAGEMENT SYSTEM =====
+
+1. Add New Transaction
+2. Display All Transactions
+3. Update Transaction
+4. Delete Transaction
+5. Process Sales Data
+6. Filter Transactions (Callbacks)
+7. Search Transactions
+8. Sort Transactions
+9. Generate Sales Report
+10. Save Transactions
+11. Load Transactions
+0. Exit
+Enter your choice: 5
+1. Total revenue
+2. Average transaction value
+3. Highest-value transaction
+4. Lowest-value transaction
+5. Total units sold
+Choose an operation (1-5): 5
+Total units sold: 164
+
+===== SALES TRANSACTION MANAGEMENT SYSTEM =====
+
+1. Add New Transaction
+2. Display All Transactions
+3. Update Transaction
+4. Delete Transaction
+5. Process Sales Data
+6. Filter Transactions (Callbacks)
+7. Search Transactions
+8. Sort Transactions
+9. Generate Sales Report
+10. Save Transactions
+11. Load Transactions
+0. Exit
+Enter your choice: 6
+1. Total above an amount
+2. Product contains a text
+3. Quantity at least a number
+Choose a filter (1-3): 1
+Show totals above: 20
+ID      Product                Quantity   Unit Price          Total  Date
+1       Notebook                     10         3.75          37.50  2026-11-02
+3       Stapler                       2        12.99          25.98  2026-11-04
+4       Notebook                      6         3.75          22.50  2026-11-05
+5       Marker Set                    3         8.95          26.85  2026-11-09
+6       Ballpoint Pen                40         0.75          30.00  2026-11-10
+7       Desk Lamp                     1        24.99          24.99  2026-11-12
+9       Notebook                     12         3.75          45.00  2026-11-16
+11      Pencil Case                   4         5.99          23.96  2026-11-20
+12      Ballpoint Pen                30         0.75          22.50  2026-11-23
+9 transaction(s) matched.
+
+===== SALES TRANSACTION MANAGEMENT SYSTEM =====
+
+1. Add New Transaction
+2. Display All Transactions
+3. Update Transaction
+4. Delete Transaction
+5. Process Sales Data
+6. Filter Transactions (Callbacks)
+7. Search Transactions
+8. Sort Transactions
+9. Generate Sales Report
+10. Save Transactions
+11. Load Transactions
+0. Exit
+Enter your choice: 6
+1. Total above an amount
+2. Product contains a text
+3. Quantity at least a number
+Choose a filter (1-3): 2
+Product contains: pen
+ID      Product                Quantity   Unit Price          Total  Date
+2       Ballpoint Pen                25         0.75          18.75  2026-11-02
+6       Ballpoint Pen                40         0.75          30.00  2026-11-10
+11      Pencil Case                   4         5.99          23.96  2026-11-20
+12      Ballpoint Pen                30         0.75          22.50  2026-11-23
+4 transaction(s) matched.
+
+===== SALES TRANSACTION MANAGEMENT SYSTEM =====
+
+1. Add New Transaction
+2. Display All Transactions
+3. Update Transaction
+4. Delete Transaction
+5. Process Sales Data
+6. Filter Transactions (Callbacks)
+7. Search Transactions
+8. Sort Transactions
+9. Generate Sales Report
+10. Save Transactions
+11. Load Transactions
+0. Exit
+Enter your choice: 6
+1. Total above an amount
+2. Product contains a text
+3. Quantity at least a number
+Choose a filter (1-3): 3
+Quantity at least: 12
+ID      Product                Quantity   Unit Price          Total  Date
+2       Ballpoint Pen                25         0.75          18.75  2026-11-02
+6       Ballpoint Pen                40         0.75          30.00  2026-11-10
+8       Ruler                        15         1.15          17.25  2026-11-13
+9       Notebook                     12         3.75          45.00  2026-11-16
+12      Ballpoint Pen                30         0.75          22.50  2026-11-23
+5 transaction(s) matched.
+
+===== SALES TRANSACTION MANAGEMENT SYSTEM =====
+
+1. Add New Transaction
+2. Display All Transactions
+3. Update Transaction
+4. Delete Transaction
+5. Process Sales Data
+6. Filter Transactions (Callbacks)
+7. Search Transactions
+8. Sort Transactions
+9. Generate Sales Report
+10. Save Transactions
+11. Load Transactions
+0. Exit
+Enter your choice: 7
+1. By ID
+2. By product name
+3. By amount range
+Search by (1-3): 1
+Transaction ID: 7
+ID      Product                Quantity   Unit Price          Total  Date
+7       Desk Lamp                     1        24.99          24.99  2026-11-12
+1 transaction(s) found.
+
+===== SALES TRANSACTION MANAGEMENT SYSTEM =====
+
+1. Add New Transaction
+2. Display All Transactions
+3. Update Transaction
+4. Delete Transaction
+5. Process Sales Data
+6. Filter Transactions (Callbacks)
+7. Search Transactions
+8. Sort Transactions
+9. Generate Sales Report
+10. Save Transactions
+11. Load Transactions
+0. Exit
+Enter your choice: 7
+1. By ID
+2. By product name
+3. By amount range
+Search by (1-3): 1
+Transaction ID: 99
+No matching transactions found.
+
+===== SALES TRANSACTION MANAGEMENT SYSTEM =====
+
+1. Add New Transaction
+2. Display All Transactions
+3. Update Transaction
+4. Delete Transaction
+5. Process Sales Data
+6. Filter Transactions (Callbacks)
+7. Search Transactions
+8. Sort Transactions
+9. Generate Sales Report
+10. Save Transactions
+11. Load Transactions
+0. Exit
+Enter your choice: 7
+1. By ID
+2. By product name
+3. By amount range
+Search by (1-3): 2
+Product contains: notebook
+ID      Product                Quantity   Unit Price          Total  Date
+1       Notebook                     10         3.75          37.50  2026-11-02
+4       Notebook                      6         3.75          22.50  2026-11-05
+9       Notebook                     12         3.75          45.00  2026-11-16
+3 transaction(s) found.
+
+===== SALES TRANSACTION MANAGEMENT SYSTEM =====
+
+1. Add New Transaction
+2. Display All Transactions
+3. Update Transaction
+4. Delete Transaction
+5. Process Sales Data
+6. Filter Transactions (Callbacks)
+7. Search Transactions
+8. Sort Transactions
+9. Generate Sales Report
+10. Save Transactions
+11. Load Transactions
+0. Exit
+Enter your choice: 7
+1. By ID
+2. By product name
+3. By amount range
+Search by (1-3): 3
+Minimum amount: 20
+Maximum amount: 30
+ID      Product                Quantity   Unit Price          Total  Date
+3       Stapler                       2        12.99          25.98  2026-11-04
+4       Notebook                      6         3.75          22.50  2026-11-05
+5       Marker Set                    3         8.95          26.85  2026-11-09
+6       Ballpoint Pen                40         0.75          30.00  2026-11-10
+7       Desk Lamp                     1        24.99          24.99  2026-11-12
+11      Pencil Case                   4         5.99          23.96  2026-11-20
+12      Ballpoint Pen                30         0.75          22.50  2026-11-23
+7 transaction(s) found.
+
+===== SALES TRANSACTION MANAGEMENT SYSTEM =====
+
+1. Add New Transaction
+2. Display All Transactions
+3. Update Transaction
+4. Delete Transaction
+5. Process Sales Data
+6. Filter Transactions (Callbacks)
+7. Search Transactions
+8. Sort Transactions
+9. Generate Sales Report
+10. Save Transactions
+11. Load Transactions
+0. Exit
+Enter your choice: 7
+1. By ID
+2. By product name
+3. By amount range
+Search by (1-3): 3
+Minimum amount: 30
+Maximum amount: 20
+ERROR: Maximum must not be less than minimum
+
+===== SALES TRANSACTION MANAGEMENT SYSTEM =====
+
+1. Add New Transaction
+2. Display All Transactions
+3. Update Transaction
+4. Delete Transaction
+5. Process Sales Data
+6. Filter Transactions (Callbacks)
+7. Search Transactions
+8. Sort Transactions
+9. Generate Sales Report
+10. Save Transactions
+11. Load Transactions
+0. Exit
+Enter your choice: 8
+1. ID
+2. Product name (A-Z)
+3. Total amount, lowest first
+4. Total amount, highest first
+Sort by (1-4): 1
+ID      Product                Quantity   Unit Price          Total  Date
+1       Notebook                     10         3.75          37.50  2026-11-02
+2       Ballpoint Pen                25         0.75          18.75  2026-11-02
+3       Stapler                       2        12.99          25.98  2026-11-04
+4       Notebook                      6         3.75          22.50  2026-11-05
+5       Marker Set                    3         8.95          26.85  2026-11-09
+6       Ballpoint Pen                40         0.75          30.00  2026-11-10
+7       Desk Lamp                     1        24.99          24.99  2026-11-12
+8       Ruler                        15         1.15          17.25  2026-11-13
+9       Notebook                     12         3.75          45.00  2026-11-16
+10      Marker Set                    2         8.95          17.90  2026-11-18
+11      Pencil Case                   4         5.99          23.96  2026-11-20
+12      Ballpoint Pen                30         0.75          22.50  2026-11-23
+13      Glue Stick                    8         1.20           9.60  2026-11-24
+14      Eraser                        6         0.50           3.00  2026-11-24
+
+===== SALES TRANSACTION MANAGEMENT SYSTEM =====
+
+1. Add New Transaction
+2. Display All Transactions
+3. Update Transaction
+4. Delete Transaction
+5. Process Sales Data
+6. Filter Transactions (Callbacks)
+7. Search Transactions
+8. Sort Transactions
+9. Generate Sales Report
+10. Save Transactions
+11. Load Transactions
+0. Exit
+Enter your choice: 8
+1. ID
+2. Product name (A-Z)
+3. Total amount, lowest first
+4. Total amount, highest first
+Sort by (1-4): 2
+ID      Product                Quantity   Unit Price          Total  Date
+2       Ballpoint Pen                25         0.75          18.75  2026-11-02
+6       Ballpoint Pen                40         0.75          30.00  2026-11-10
+12      Ballpoint Pen                30         0.75          22.50  2026-11-23
+7       Desk Lamp                     1        24.99          24.99  2026-11-12
+14      Eraser                        6         0.50           3.00  2026-11-24
+13      Glue Stick                    8         1.20           9.60  2026-11-24
+5       Marker Set                    3         8.95          26.85  2026-11-09
+10      Marker Set                    2         8.95          17.90  2026-11-18
+1       Notebook                     10         3.75          37.50  2026-11-02
+4       Notebook                      6         3.75          22.50  2026-11-05
+9       Notebook                     12         3.75          45.00  2026-11-16
+11      Pencil Case                   4         5.99          23.96  2026-11-20
+8       Ruler                        15         1.15          17.25  2026-11-13
+3       Stapler                       2        12.99          25.98  2026-11-04
+
+===== SALES TRANSACTION MANAGEMENT SYSTEM =====
+
+1. Add New Transaction
+2. Display All Transactions
+3. Update Transaction
+4. Delete Transaction
+5. Process Sales Data
+6. Filter Transactions (Callbacks)
+7. Search Transactions
+8. Sort Transactions
+9. Generate Sales Report
+10. Save Transactions
+11. Load Transactions
+0. Exit
+Enter your choice: 8
+1. ID
+2. Product name (A-Z)
+3. Total amount, lowest first
+4. Total amount, highest first
+Sort by (1-4): 3
+ID      Product                Quantity   Unit Price          Total  Date
+14      Eraser                        6         0.50           3.00  2026-11-24
+13      Glue Stick                    8         1.20           9.60  2026-11-24
+8       Ruler                        15         1.15          17.25  2026-11-13
+10      Marker Set                    2         8.95          17.90  2026-11-18
+2       Ballpoint Pen                25         0.75          18.75  2026-11-02
+12      Ballpoint Pen                30         0.75          22.50  2026-11-23
+4       Notebook                      6         3.75          22.50  2026-11-05
+11      Pencil Case                   4         5.99          23.96  2026-11-20
+7       Desk Lamp                     1        24.99          24.99  2026-11-12
+3       Stapler                       2        12.99          25.98  2026-11-04
+5       Marker Set                    3         8.95          26.85  2026-11-09
+6       Ballpoint Pen                40         0.75          30.00  2026-11-10
+1       Notebook                     10         3.75          37.50  2026-11-02
+9       Notebook                     12         3.75          45.00  2026-11-16
+
+===== SALES TRANSACTION MANAGEMENT SYSTEM =====
+
+1. Add New Transaction
+2. Display All Transactions
+3. Update Transaction
+4. Delete Transaction
+5. Process Sales Data
+6. Filter Transactions (Callbacks)
+7. Search Transactions
+8. Sort Transactions
+9. Generate Sales Report
+10. Save Transactions
+11. Load Transactions
+0. Exit
+Enter your choice: 8
+1. ID
+2. Product name (A-Z)
+3. Total amount, lowest first
+4. Total amount, highest first
+Sort by (1-4): 4
+ID      Product                Quantity   Unit Price          Total  Date
+9       Notebook                     12         3.75          45.00  2026-11-16
+1       Notebook                     10         3.75          37.50  2026-11-02
+6       Ballpoint Pen                40         0.75          30.00  2026-11-10
+5       Marker Set                    3         8.95          26.85  2026-11-09
+3       Stapler                       2        12.99          25.98  2026-11-04
+7       Desk Lamp                     1        24.99          24.99  2026-11-12
+11      Pencil Case                   4         5.99          23.96  2026-11-20
+12      Ballpoint Pen                30         0.75          22.50  2026-11-23
+4       Notebook                      6         3.75          22.50  2026-11-05
+2       Ballpoint Pen                25         0.75          18.75  2026-11-02
+10      Marker Set                    2         8.95          17.90  2026-11-18
+8       Ruler                        15         1.15          17.25  2026-11-13
+13      Glue Stick                    8         1.20           9.60  2026-11-24
+14      Eraser                        6         0.50           3.00  2026-11-24
+
+===== SALES TRANSACTION MANAGEMENT SYSTEM =====
+
+1. Add New Transaction
+2. Display All Transactions
+3. Update Transaction
+4. Delete Transaction
+5. Process Sales Data
+6. Filter Transactions (Callbacks)
+7. Search Transactions
+8. Sort Transactions
+9. Generate Sales Report
+10. Save Transactions
+11. Load Transactions
+0. Exit
+Enter your choice: 9
+Product for the revenue line: Notebook
+Total transactions: 14
+Total revenue: 325.78
+Average transaction value: 23.27
+Highest transaction value: 45.00
+Lowest transaction value: 3.00
+Total quantity sold: 164
+Revenue for Notebook: 105.00
+
+===== SALES TRANSACTION MANAGEMENT SYSTEM =====
+
+1. Add New Transaction
+2. Display All Transactions
+3. Update Transaction
+4. Delete Transaction
+5. Process Sales Data
+6. Filter Transactions (Callbacks)
+7. Search Transactions
+8. Sort Transactions
+9. Generate Sales Report
+10. Save Transactions
+11. Load Transactions
+0. Exit
+Enter your choice: 9
+Product for the revenue line: Scissors
+Total transactions: 14
+Total revenue: 325.78
+Average transaction value: 23.27
+Highest transaction value: 45.00
+Lowest transaction value: 3.00
+Total quantity sold: 164
+Revenue for Scissors: 0.00 (no sales found)
+
+===== SALES TRANSACTION MANAGEMENT SYSTEM =====
+
+1. Add New Transaction
+2. Display All Transactions
+3. Update Transaction
+4. Delete Transaction
+5. Process Sales Data
+6. Filter Transactions (Callbacks)
+7. Search Transactions
+8. Sort Transactions
+9. Generate Sales Report
+10. Save Transactions
+11. Load Transactions
+0. Exit
+Enter your choice: 4
+Transaction ID: 14
+Delete this transaction? (y/n): y
+Transaction 14 deleted.
+
+===== SALES TRANSACTION MANAGEMENT SYSTEM =====
+
+1. Add New Transaction
+2. Display All Transactions
+3. Update Transaction
+4. Delete Transaction
+5. Process Sales Data
+6. Filter Transactions (Callbacks)
+7. Search Transactions
+8. Sort Transactions
+9. Generate Sales Report
+10. Save Transactions
+11. Load Transactions
+0. Exit
+Enter your choice: 4
+Transaction ID: 13
+Delete this transaction? (y/n): n
+Cancelled.
+
+===== SALES TRANSACTION MANAGEMENT SYSTEM =====
+
+1. Add New Transaction
+2. Display All Transactions
+3. Update Transaction
+4. Delete Transaction
+5. Process Sales Data
+6. Filter Transactions (Callbacks)
+7. Search Transactions
+8. Sort Transactions
+9. Generate Sales Report
+10. Save Transactions
+11. Load Transactions
+0. Exit
+Enter your choice: 4
+Transaction ID: 99
+ERROR: Transaction 99 not found
+
+===== SALES TRANSACTION MANAGEMENT SYSTEM =====
+
+1. Add New Transaction
+2. Display All Transactions
+3. Update Transaction
+4. Delete Transaction
+5. Process Sales Data
+6. Filter Transactions (Callbacks)
+7. Search Transactions
+8. Sort Transactions
+9. Generate Sales Report
+10. Save Transactions
+11. Load Transactions
+0. Exit
+Enter your choice: 99
+ERROR: Invalid choice
+
+===== SALES TRANSACTION MANAGEMENT SYSTEM =====
+
+1. Add New Transaction
+2. Display All Transactions
+3. Update Transaction
+4. Delete Transaction
+5. Process Sales Data
+6. Filter Transactions (Callbacks)
+7. Search Transactions
+8. Sort Transactions
+9. Generate Sales Report
+10. Save Transactions
+11. Load Transactions
+0. Exit
+Enter your choice: abc
+ERROR: Invalid choice
+
+===== SALES TRANSACTION MANAGEMENT SYSTEM =====
+
+1. Add New Transaction
+2. Display All Transactions
+3. Update Transaction
+4. Delete Transaction
+5. Process Sales Data
+6. Filter Transactions (Callbacks)
+7. Search Transactions
+8. Sort Transactions
+9. Generate Sales Report
+10. Save Transactions
+11. Load Transactions
+0. Exit
+Enter your choice: 10
+Records saved to transactions.txt
+
+===== SALES TRANSACTION MANAGEMENT SYSTEM =====
+
+1. Add New Transaction
+2. Display All Transactions
+3. Update Transaction
+4. Delete Transaction
+5. Process Sales Data
+6. Filter Transactions (Callbacks)
+7. Search Transactions
+8. Sort Transactions
+9. Generate Sales Report
+10. Save Transactions
+11. Load Transactions
+0. Exit
+Enter your choice: 11
+Load the saved transactions? Unsaved changes will be lost (y/n): y
+Loaded 13 records from transactions.txt.
+
+===== SALES TRANSACTION MANAGEMENT SYSTEM =====
+
+1. Add New Transaction
+2. Display All Transactions
+3. Update Transaction
+4. Delete Transaction
+5. Process Sales Data
+6. Filter Transactions (Callbacks)
+7. Search Transactions
+8. Sort Transactions
+9. Generate Sales Report
+10. Save Transactions
+11. Load Transactions
+0. Exit
+Enter your choice: 2
+ID      Product                Quantity   Unit Price          Total  Date
+9       Notebook                     12         3.75          45.00  2026-11-16
+1       Notebook                     10         3.75          37.50  2026-11-02
+6       Ballpoint Pen                40         0.75          30.00  2026-11-10
+5       Marker Set                    3         8.95          26.85  2026-11-09
+3       Stapler                       2        12.99          25.98  2026-11-04
+7       Desk Lamp                     1        24.99          24.99  2026-11-12
+11      Pencil Case                   4         5.99          23.96  2026-11-20
+12      Ballpoint Pen                30         0.75          22.50  2026-11-23
+4       Notebook                      6         3.75          22.50  2026-11-05
+2       Ballpoint Pen                25         0.75          18.75  2026-11-02
+10      Marker Set                    2         8.95          17.90  2026-11-18
+8       Ruler                        15         1.15          17.25  2026-11-13
+13      Glue Stick                    8         1.20           9.60  2026-11-24
+
+===== SALES TRANSACTION MANAGEMENT SYSTEM =====
+
+1. Add New Transaction
+2. Display All Transactions
+3. Update Transaction
+4. Delete Transaction
+5. Process Sales Data
+6. Filter Transactions (Callbacks)
+7. Search Transactions
+8. Sort Transactions
+9. Generate Sales Report
+10. Save Transactions
+11. Load Transactions
+0. Exit
+Enter your choice: 0
+Records saved to transactions.txt
+
+$ ./sales_system   (second run: the saved records load back)
+Loaded 13 records from transactions.txt.
+
+===== SALES TRANSACTION MANAGEMENT SYSTEM =====
+
+1. Add New Transaction
+2. Display All Transactions
+3. Update Transaction
+4. Delete Transaction
+5. Process Sales Data
+6. Filter Transactions (Callbacks)
+7. Search Transactions
+8. Sort Transactions
+9. Generate Sales Report
+10. Save Transactions
+11. Load Transactions
+0. Exit
+Enter your choice: 2
+ID      Product                Quantity   Unit Price          Total  Date
+9       Notebook                     12         3.75          45.00  2026-11-16
+1       Notebook                     10         3.75          37.50  2026-11-02
+6       Ballpoint Pen                40         0.75          30.00  2026-11-10
+5       Marker Set                    3         8.95          26.85  2026-11-09
+3       Stapler                       2        12.99          25.98  2026-11-04
+7       Desk Lamp                     1        24.99          24.99  2026-11-12
+11      Pencil Case                   4         5.99          23.96  2026-11-20
+12      Ballpoint Pen                30         0.75          22.50  2026-11-23
+4       Notebook                      6         3.75          22.50  2026-11-05
+2       Ballpoint Pen                25         0.75          18.75  2026-11-02
+10      Marker Set                    2         8.95          17.90  2026-11-18
+8       Ruler                        15         1.15          17.25  2026-11-13
+13      Glue Stick                    8         1.20           9.60  2026-11-24
+
+===== SALES TRANSACTION MANAGEMENT SYSTEM =====
+
+1. Add New Transaction
+2. Display All Transactions
+3. Update Transaction
+4. Delete Transaction
+5. Process Sales Data
+6. Filter Transactions (Callbacks)
+7. Search Transactions
+8. Sort Transactions
+9. Generate Sales Report
+10. Save Transactions
+11. Load Transactions
+0. Exit
+Enter your choice: 0
+Records saved to transactions.txt
