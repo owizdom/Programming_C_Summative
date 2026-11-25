@@ -557,13 +557,15 @@ int makeRoom(struct Transaction **list, int count, int *capacity)
     return 1;
 }
 
-/* Rounds an amount to whole cents. 3 x 8.95 is 26.849999... inside the computer, and this
-   makes it exactly 26.85, the number the user sees. The filter and the amount search compare
-   this rounded amount, so they agree with what is printed. The stored total is not rounded. */
-double roundToCents(double amount)
+/* Returns a total as it is printed with 2 decimals. 3 x 8.95 is 26.849999... inside the
+   computer, and this gives 26.85. The filter and the amount search compare this number,
+   so they always agree with the totals on the screen. */
+double shownAmount(double total)
 {
-    long long cents = (long long)(amount * 100 + 0.5);
-    return cents / 100.0;
+    char text[32];
+
+    sprintf(text, "%.2f", total);
+    return strtod(text, NULL);
 }
 
 /* Puts the five typed fields into a transaction and calculates its total. */
@@ -812,7 +814,7 @@ void processSalesData(struct Transaction *list, int count)
 int isAboveAmount(struct Transaction *t, double number, char *text)
 {
     (void)text;
-    return roundToCents(t->total) > number;
+    return shownAmount(t->total) > number;
 }
 
 /* Callback: 1 if the product name contains the text, ignoring upper/lower case. */
@@ -985,7 +987,7 @@ void searchByAmount(const struct Transaction *list, int count)
     printHeader();
     for (i = 0; i < count; i++)
     {
-        if (roundToCents(list[i].total) >= minimum && roundToCents(list[i].total) <= maximum)
+        if (shownAmount(list[i].total) >= minimum && shownAmount(list[i].total) <= maximum)
         {
             printRow(&list[i]);
             found++;

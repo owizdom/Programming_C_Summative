@@ -8,8 +8,6 @@
  * report. The transactions are loaded from transactions.txt when the program
  * starts and saved when you exit.
  *
- * How to compile:
- *   gcc -Wall -Wextra -pedantic -std=c99 *.c -o sales_system
  *
  * All the functions are in sales_system.h. This file only has main().
  */
@@ -74,14 +72,11 @@ int main(void)
         }
     }
 
-    /* Save on exit, but never overwrite a file we could not read at the start. */
-    if (fileReadable)
+    /* Save on exit. If the file could not be read at the start, saveMenu asks first. */
+    saveMenu(list, count, &fileReadable);
+    if (fileReadable == 0)
     {
-        saveTransactions(list, count);
-    }
-    else
-    {
-        printf("%s was not overwritten because it could not be read.\n", DATA_FILE);
+        printf("%s was not changed. %d records in memory were not saved.\n", DATA_FILE, count);
     }
     free(list);
     return 0;
