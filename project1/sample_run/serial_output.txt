@@ -1,0 +1,19 @@
+Smart Occupancy Monitor started. Capacity: 5
+STATS: inside 0/5, free 5, entries 0, exits 0, rejected entries 0, rejected exits 0
+ENTRY: occupancy 1/5, free 4
+STATS: inside 1/5, free 4, entries 1, exits 0, rejected entries 0, rejected exits 0
+STATS: inside 1/5, free 4, entries 1, exits 0, rejected entries 0, rejected exits 0
+ENTRY: occupancy 2/5, free 3
+ENTRY: occupancy 3/5, free 2
+ENTRY: occupancy 4/5, free 1
+ENTRY: occupancy 5/5, free 0
+STATS: inside 5/5, free 0, entries 5, exits 0, rejected entries 0, rejected exits 0
+ERROR: entry rejected, facility FULL (5/5)
+EXIT: occupancy 4/5, free 1
+EXIT: occupancy 3/5, free 2
+EXIT: occupancy 2/5, free 3
+EXIT: occupancy 1/5, free 4
+EXIT: occupancy 0/5, free 5
+ERROR: exit rejected, occupancy already 0
+STATS: inside 0/5, free 5, entries 5, exits 5, rejected entries 1, rejected exits 1
+STATS: inside 0/5, free 5, entries 5, exits 5, rejected entries 1, rejected exits 1
