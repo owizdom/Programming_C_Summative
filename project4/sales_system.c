@@ -19,9 +19,8 @@ int main(void)
     int count = 0;                   /* how many transactions are in the list */
     int capacity = 0;                /* how many transactions fit before the list must grow */
     int choice = -1;
-    int fileReadable;                /* 0 if transactions.txt exists but could not be read */
 
-    fileReadable = loadTransactions(&list, &count, &capacity);
+    loadTransactions(&list, &count, &capacity);
 
     while (choice != 0)
     {
@@ -57,13 +56,10 @@ int main(void)
             generateReport(list, count);
             break;
         case 10:
-            saveMenu(list, count, &fileReadable);
+            saveTransactions(list, count);
             break;
         case 11:
-            if (reloadTransactions(&list, &count, &capacity))
-            {
-                fileReadable = 1;
-            }
+            reloadTransactions(&list, &count, &capacity);
             break;
         default:
             /* 0 means exit, -1 means a bad choice that was already reported */
@@ -71,12 +67,7 @@ int main(void)
         }
     }
 
-    /* Save on exit. If the file could not be read at the start, saveMenu asks first. */
-    saveMenu(list, count, &fileReadable);
-    if (fileReadable == 0)
-    {
-        printf("%s was not changed. %d records in memory were not saved.\n", DATA_FILE, count);
-    }
+    saveTransactions(list, count);
     free(list);
     return 0;
 }

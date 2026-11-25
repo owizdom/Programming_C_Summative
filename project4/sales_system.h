@@ -12,7 +12,6 @@
 #include <stdlib.h>
 #include <string.h>
 #include <ctype.h>
-#include <errno.h>
 
 /* Constants */
 #define DATA_FILE "transactions.txt"
@@ -107,21 +106,6 @@ int parseDecimal(const char *text, double *number)
     if (end == text || *end != '\0')
     {
         return 0;
-    }
-    return 1;
-}
-
-/* Returns 1 if the text has only spaces (or nothing at all). */
-int isBlank(const char *text)
-{
-    int i;
-
-    for (i = 0; text[i] != '\0'; i++)
-    {
-        if (!isspace((unsigned char)text[i]))
-        {
-            return 0;
-        }
     }
     return 1;
 }
@@ -237,7 +221,7 @@ int askText(const char *prompt, const char *label, char *result, int size)
     {
         return 0;
     }
-    if (isBlank(line) || !isGoodText(line, size))
+    if (!isGoodText(line, size))
     {
         printf("ERROR: %s must not be empty, must not contain '|' and must have at most %d characters\n",
                label, size - 1);
@@ -559,7 +543,7 @@ int makeRoom(struct Transaction **list, int count, int *capacity)
 
 /* Returns a total as it is printed with 2 decimals. 3 x 8.95 is 26.849999... inside the
    computer, and this gives 26.85. The filter and the amount search compare this number,
-   so they always agree with the totals on the screen. */
+   so they agree with the totals on the screen. */
 double shownAmount(double total)
 {
     char text[32];
@@ -1169,9 +1153,8 @@ void generateReport(const struct Transaction *list, int count)
 /* ------------------------------------------------------------------ */
 
 /* Menu 10 and exit: writes all transactions to transactions.txt, one per line.
-   The unit price is written with up to 15 digits, so a typed price loads back the same.
-   Returns 1 when the file was written. */
-int saveTransactions(const struct Transaction *list, int count)
+   The unit price is written with 15 digits, so it comes back exactly as it was typed. */
+void saveTransactions(const struct Transaction *list, int count)
 {
     FILE *file;
     int i;
@@ -1180,7 +1163,7 @@ int saveTransactions(const struct Transaction *list, int count)
     if (file == NULL)
     {
         printf("ERROR: cannot write %s\n", DATA_FILE);
-        return 0;
+        return;
     }
 
     for (i = 0; i < count; i++)
@@ -1192,34 +1175,9 @@ int saveTransactions(const struct Transaction *list, int count)
     if (fclose(file) != 0)
     {
         printf("ERROR: cannot write %s\n", DATA_FILE);
-        return 0;
+        return;
     }
     printf("Records saved to %s\n", DATA_FILE);
-    return 1;
-}
-
-/* Menu 10: saves the transactions. If transactions.txt could not be read at the start,
-   it asks first, because saving replaces everything that is in that file. */
-void saveMenu(const struct Transaction *list, int count, int *fileReadable)
-{
-    int yes;
-
-    if (*fileReadable == 0)
-    {
-        if (!askConfirm("transactions.txt could not be read. Replace it with the records in memory? (y/n): ", &yes))
-        {
-            return;
-        }
-        if (!yes)
-        {
-            printf("Cancelled.\n");
-            return;
-        }
-    }
-    if (saveTransactions(list, count))
-    {
-        *fileReadable = 1;
-    }
 }
 
 /* Splits a line at every '|' (the '|' becomes an end of string). Returns the number of fields. */
@@ -1284,96 +1242,63 @@ int loadLine(char *line, struct Transaction **list, int *count, int *capacity)
     return addTransaction(list, count, capacity, (int)id, fields[1], (int)quantity, unitPrice, fields[4]);
 }
 
-/* Reads transactions.txt into a new list. Bad lines are skipped with a warning.
-   Returns 1 when it worked: the new list then replaces the old one.
-   Returns 0 when the file does not exist and -1 when it cannot be read.
-   In both of those cases the old list is not changed. */
+/* Replaces the transactions in memory with the ones in transactions.txt. Bad lines are skipped
+   with a warning. Returns 0 if the file cannot be opened (then the list is not changed). */
 int readTransactionFile(struct Transaction **list, int *count, int *capacity)
 {
     FILE *file;
     char line[LINE_SIZE];
     int lineNumber = 0;
-    struct Transaction *newList = NULL;
-    int newCount = 0;
-    int newCapacity = 0;
 
     file = fopen(DATA_FILE, "r");
     if (file == NULL)
     {
-        /* errno says why fopen failed. ENOENT means the file does not exist. */
-        if (errno == ENOENT)
-        {
-            return 0;
-        }
-        return -1;
+        return 0;
     }
 
+    *count = 0;
     while (readLine(file, line, sizeof(line)))
     {
         lineNumber++;
-        if (line[0] != '\0' && !loadLine(line, &newList, &newCount, &newCapacity))
+        if (line[0] != '\0' && !loadLine(line, list, count, capacity))
         {
             printf("WARNING: skipped bad line %d\n", lineNumber);
         }
     }
 
-    /* readLine also stops on a read error. ferror tells us if that happened. */
-    if (ferror(file))
-    {
-        fclose(file);
-        free(newList);
-        return -1;
-    }
     fclose(file);
-
-    free(*list);
-    *list = newList;
-    *count = newCount;
-    *capacity = newCapacity;
     printf("Loaded %d records from %s.\n", *count, DATA_FILE);
     return 1;
 }
 
-/* Loads transactions.txt when the program starts. A missing file is not an error.
-   Returns 0 if the file exists but cannot be read, so that exit does not overwrite it. */
-int loadTransactions(struct Transaction **list, int *count, int *capacity)
+/* Loads transactions.txt when the program starts. A missing file is not an error. */
+void loadTransactions(struct Transaction **list, int *count, int *capacity)
 {
-    int result = readTransactionFile(list, count, capacity);
-
-    if (result == 0)
+    if (!readTransactionFile(list, count, capacity))
     {
         printf("No data file found, starting with no records.\n");
     }
-    if (result == -1)
-    {
-        printf("ERROR: cannot read %s\n", DATA_FILE);
-        return 0;
-    }
-    return 1;
 }
 
-/* Menu 11: after a y/n question, loads the saved transactions again. Unsaved changes are lost.
-   Returns 1 when the file was loaded. */
-int reloadTransactions(struct Transaction **list, int *count, int *capacity)
+/* Menu 11: after a y/n question, loads the saved transactions again. Unsaved changes are lost. */
+void reloadTransactions(struct Transaction **list, int *count, int *capacity)
 {
     int yes;
 
     if (!askConfirm("Load the saved transactions? Unsaved changes will be lost (y/n): ", &yes))
     {
-        return 0;
+        return;
     }
     if (!yes)
     {
         printf("Cancelled.\n");
-        return 0;
+        return;
     }
 
-    if (readTransactionFile(list, count, capacity) != 1)
+    if (!readTransactionFile(list, count, capacity))
     {
         printf("ERROR: cannot read %s\n", DATA_FILE);
-        return 0;
     }
-    return 1;
 }
 
 #endif
