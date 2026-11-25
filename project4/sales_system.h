@@ -12,6 +12,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <ctype.h>
+#include <errno.h>
 
 /* Constants */
 #define DATA_FILE "transactions.txt"
@@ -110,10 +111,20 @@ int parseDecimal(const char *text, double *number)
     return 1;
 }
 
-/* Checks a text: not empty, no '|' and it fits in an array of this size. */
+/* Checks a text: not empty or only spaces, no '|' and it fits in an array of this size. */
 int isGoodText(const char *text, int size)
 {
-    if (text[0] == '\0')
+    int i;
+    int onlySpaces = 1;
+
+    for (i = 0; text[i] != '\0'; i++)
+    {
+        if (!isspace((unsigned char)text[i]))
+        {
+            onlySpaces = 0;
+        }
+    }
+    if (onlySpaces)
     {
         return 0;
     }
@@ -134,10 +145,10 @@ int isGoodQuantity(long quantity)
     return quantity >= 1 && quantity <= MAX_QUANTITY;
 }
 
-/* Checks a unit price: above 0 and at most the biggest allowed. A nan fails too. */
+/* Checks a unit price: at least 0.01 (one cent) and at most the biggest allowed. A nan fails too. */
 int isGoodPrice(double price)
 {
-    return price > 0 && price <= MAX_PRICE;
+    return price >= 0.01 && price <= MAX_PRICE;
 }
 
 /* Returns 1 if the year is a leap year. */
@@ -280,7 +291,7 @@ int askPrice(double *result)
     }
     if (!parseDecimal(line, result) || !isGoodPrice(*result))
     {
-        printf("ERROR: Unit price must be greater than 0 (at most %d)\n", MAX_PRICE);
+        printf("ERROR: Unit price must be greater than 0 (at least 0.01, at most %d)\n", MAX_PRICE);
         return 0;
     }
     return 1;
@@ -541,6 +552,14 @@ int makeRoom(struct Transaction **list, int count, int *capacity)
     return 1;
 }
 
+/* Rounds an amount to whole cents. 3 x 8.95 is 26.849999... inside the computer, and this
+   makes it exactly 26.85, the same number the user sees and types in a search. */
+double roundToCents(double amount)
+{
+    long long cents = (long long)(amount * 100 + 0.5);
+    return cents / 100.0;
+}
+
 /* Puts the five typed fields into a transaction and calculates its total. */
 void fillTransaction(struct Transaction *t, int id, const char *product, int quantity,
                      double unitPrice, const char *date)
@@ -549,7 +568,7 @@ void fillTransaction(struct Transaction *t, int id, const char *product, int qua
     strcpy(t->product, product);
     t->quantity = quantity;
     t->unitPrice = unitPrice;
-    t->total = quantity * unitPrice;
+    t->total = roundToCents(quantity * unitPrice);
     strcpy(t->date, date);
 }
 
@@ -1142,7 +1161,7 @@ void generateReport(const struct Transaction *list, int count)
 /* ------------------------------------------------------------------ */
 
 /* Menu 10 and exit: writes all transactions to transactions.txt, one per line.
-   The unit price is written with 15 digits, so it comes back exactly as it was typed. */
+   The unit price is written with up to 15 digits, so a typed price loads back the same. */
 void saveTransactions(const struct Transaction *list, int count)
 {
     FILE *file;
@@ -1231,42 +1250,72 @@ int loadLine(char *line, struct Transaction **list, int *count, int *capacity)
     return addTransaction(list, count, capacity, (int)id, fields[1], (int)quantity, unitPrice, fields[4]);
 }
 
-/* Replaces the transactions in memory with the ones in transactions.txt. Bad lines are skipped
-   with a warning. Returns 0 if the file cannot be opened (then the list is not changed). */
+/* Reads transactions.txt into a new list. Bad lines are skipped with a warning.
+   Returns 1 when it worked: the new list then replaces the old one.
+   Returns 0 when the file does not exist and -1 when it cannot be read.
+   In both of those cases the old list is not changed. */
 int readTransactionFile(struct Transaction **list, int *count, int *capacity)
 {
     FILE *file;
     char line[LINE_SIZE];
     int lineNumber = 0;
+    struct Transaction *newList = NULL;
+    int newCount = 0;
+    int newCapacity = 0;
 
     file = fopen(DATA_FILE, "r");
     if (file == NULL)
     {
-        return 0;
+        /* errno says why fopen failed. ENOENT means the file does not exist. */
+        if (errno == ENOENT)
+        {
+            return 0;
+        }
+        return -1;
     }
 
-    *count = 0;
     while (readLine(file, line, sizeof(line)))
     {
         lineNumber++;
-        if (line[0] != '\0' && !loadLine(line, list, count, capacity))
+        if (line[0] != '\0' && !loadLine(line, &newList, &newCount, &newCapacity))
         {
             printf("WARNING: skipped bad line %d\n", lineNumber);
         }
     }
 
+    /* readLine also stops on a read error. ferror tells us if that happened. */
+    if (ferror(file))
+    {
+        fclose(file);
+        free(newList);
+        return -1;
+    }
     fclose(file);
+
+    free(*list);
+    *list = newList;
+    *count = newCount;
+    *capacity = newCapacity;
     printf("Loaded %d records from %s.\n", *count, DATA_FILE);
     return 1;
 }
 
-/* Loads transactions.txt when the program starts. A missing file is not an error. */
-void loadTransactions(struct Transaction **list, int *count, int *capacity)
+/* Loads transactions.txt when the program starts. A missing file is not an error.
+   Returns 0 if the file exists but cannot be read, so that exit does not overwrite it. */
+int loadTransactions(struct Transaction **list, int *count, int *capacity)
 {
-    if (!readTransactionFile(list, count, capacity))
+    int result = readTransactionFile(list, count, capacity);
+
+    if (result == 0)
     {
         printf("No data file found, starting with no records.\n");
     }
+    if (result == -1)
+    {
+        printf("ERROR: cannot read %s\n", DATA_FILE);
+        return 0;
+    }
+    return 1;
 }
 
 /* Menu 11: after a y/n question, loads the saved transactions again. Unsaved changes are lost. */
@@ -1284,7 +1333,7 @@ void reloadTransactions(struct Transaction **list, int *count, int *capacity)
         return;
     }
 
-    if (!readTransactionFile(list, count, capacity))
+    if (readTransactionFile(list, count, capacity) != 1)
     {
         printf("ERROR: cannot read %s\n", DATA_FILE);
     }

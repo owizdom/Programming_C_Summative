@@ -22,8 +22,9 @@ int main(void)
     int count = 0;                   /* how many transactions are in the list */
     int capacity = 0;                /* how many transactions fit before the list must grow */
     int choice = -1;
+    int fileReadable;                /* 0 if transactions.txt exists but could not be read */
 
-    loadTransactions(&list, &count, &capacity);
+    fileReadable = loadTransactions(&list, &count, &capacity);
 
     while (choice != 0)
     {
@@ -70,7 +71,15 @@ int main(void)
         }
     }
 
-    saveTransactions(list, count);
+    /* Save on exit, but never overwrite a file we could not read at the start. */
+    if (fileReadable)
+    {
+        saveTransactions(list, count);
+    }
+    else
+    {
+        printf("%s was not overwritten because it could not be read.\n", DATA_FILE);
+    }
     free(list);
     return 0;
 }
