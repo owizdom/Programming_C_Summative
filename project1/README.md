@@ -4,9 +4,12 @@ An Arduino Uno counts the people inside a room with a capacity of 5. One button 
 
 Tinkercad circuit: https://www.tinkercad.com/things/5d9aW9toPk2
 
+![The circuit running in the Tinkercad simulator](circuit.jpg)
+
 ## Files
 
 - [`occupancy_monitor.ino`](occupancy_monitor.ino): the sketch. Paste it into the Tinkercad code editor in Text mode and start the simulation.
+- [`circuit.jpg`](circuit.jpg): the circuit running in the Tinkercad simulator, LCD showing `Inside: 0/5` and `Free: 5`.
 - [`sample_run/serial_output.txt`](sample_run/serial_output.txt): the Serial Monitor output of a real simulation run.
 
 ## Circuit
