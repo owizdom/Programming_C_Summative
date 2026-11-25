@@ -1,0 +1,32 @@
+===== SYSTEM HEALTH REPORT =====
+Report generated: 2026-11-25 10:18:13
+Hostname: ubuntu-demo
+
+== CPU ==
+CPU Usage: 4%
+Top 5 processes by CPU:
+PID      USER         %CPU   %MEM   COMMAND
+17       ubuntu       0.1    0.1    python3
+18       ubuntu       0.1    0.0    bash
+1        root         0.0    0.0    bash
+10       root         0.0    0.0    sleep
+16       root         0.0    0.0    runuser
+
+== MEMORY ==
+Total Memory: 7936 MB
+Used Memory: 995 MB
+Available Memory: 6940 MB
+Memory Usage: 12%
+
+== DISK ==
+Filesystem      Size  Used Avail Use% Mounted on
+overlay         453G  8.0G  422G   2% /
+tmpfs            64M     0   64M   0% /dev
+shm              64M     0   64M   0% /dev/shm
+/dev/vda1       453G  8.0G  422G   2% /etc/hosts
+tmpfs           3.9G     0  3.9G   0% /proc/scsi
+tmpfs           3.9G     0  3.9G   0% /sys/firmware
+
+== UPTIME ==
+Uptime: up 44 minutes
+ 10:18:13 up 44 min,  0 user,  load average: 1.07, 1.98, 1.87

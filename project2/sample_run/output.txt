@@ -1,0 +1,313 @@
+
+===== SYSTEM HEALTH MONITOR =====
+1. Display system information
+2. Monitor CPU utilization
+3. Monitor memory utilization
+4. Monitor disk utilization
+5. View and search running processes
+6. Terminate a process
+7. Generate system health report
+8. View activity history
+9. Clear activity log
+10. Exit
+Enter your choice (1-10): 1
+----- System Information -----
+Hostname: ubuntu-demo
+Operating System: Ubuntu 24.04.5 LTS
+Kernel Version: 6.12.76-linuxkit
+Uptime: up 43 minutes
+Date and Time: Wed Nov 25 10:17:30 UTC 2026
+
+===== SYSTEM HEALTH MONITOR =====
+1. Display system information
+2. Monitor CPU utilization
+3. Monitor memory utilization
+4. Monitor disk utilization
+5. View and search running processes
+6. Terminate a process
+7. Generate system health report
+8. View activity history
+9. Clear activity log
+10. Exit
+Enter your choice (1-10): 2
+Enter CPU usage threshold (1-100): 80
+----- CPU Utilization -----
+CPU Usage: 2%
+Top 5 processes by CPU:
+PID      USER         %CPU   %MEM   COMMAND
+1        root         0.0    0.0    bash
+10       root         0.0    0.0    sleep
+13       ubuntu       0.0    0.0    sleep
+16       root         0.0    0.0    runuser
+17       ubuntu       0.0    0.1    python3
+No process is above 80% CPU.
+
+===== SYSTEM HEALTH MONITOR =====
+1. Display system information
+2. Monitor CPU utilization
+3. Monitor memory utilization
+4. Monitor disk utilization
+5. View and search running processes
+6. Terminate a process
+7. Generate system health report
+8. View activity history
+9. Clear activity log
+10. Exit
+Enter your choice (1-10): 3
+Enter memory usage threshold (1-100): 10
+----- Memory Utilization -----
+Total Memory: 7936 MB
+Used Memory: 996 MB
+Available Memory: 6939 MB
+Memory Usage: 12%
+WARNING: Memory usage 12% is above the threshold of 10%
+
+===== SYSTEM HEALTH MONITOR =====
+1. Display system information
+2. Monitor CPU utilization
+3. Monitor memory utilization
+4. Monitor disk utilization
+5. View and search running processes
+6. Terminate a process
+7. Generate system health report
+8. View activity history
+9. Clear activity log
+10. Exit
+Enter your choice (1-10): 4
+Enter disk usage threshold (1-100): abc
+ERROR: Threshold must be a whole number from 1 to 100.
+
+===== SYSTEM HEALTH MONITOR =====
+1. Display system information
+2. Monitor CPU utilization
+3. Monitor memory utilization
+4. Monitor disk utilization
+5. View and search running processes
+6. Terminate a process
+7. Generate system health report
+8. View activity history
+9. Clear activity log
+10. Exit
+Enter your choice (1-10): 4
+Enter disk usage threshold (1-100): 2
+----- Disk Utilization -----
+Filesystem      Size  Used Avail Use% Mounted on
+overlay         453G  8.0G  422G   2% /
+tmpfs            64M     0   64M   0% /dev
+shm              64M     0   64M   0% /dev/shm
+/dev/vda1       453G  8.0G  422G   2% /etc/hosts
+tmpfs           3.9G     0  3.9G   0% /proc/scsi
+tmpfs           3.9G     0  3.9G   0% /sys/firmware
+WARNING: / is at 2% (threshold 2%)
+WARNING: /etc/hosts is at 2% (threshold 2%)
+
+===== SYSTEM HEALTH MONITOR =====
+1. Display system information
+2. Monitor CPU utilization
+3. Monitor memory utilization
+4. Monitor disk utilization
+5. View and search running processes
+6. Terminate a process
+7. Generate system health report
+8. View activity history
+9. Clear activity log
+10. Exit
+Enter your choice (1-10): 5
+----- Top 15 processes by CPU -----
+PID      USER         %CPU   %MEM   COMMAND
+17       ubuntu       0.0    0.1    python3
+18       ubuntu       0.0    0.0    bash
+1        root         0.0    0.0    bash
+10       root         0.0    0.0    sleep
+13       ubuntu       0.0    0.0    sleep
+16       root         0.0    0.0    runuser
+70       ubuntu       0.0    0.0    ps
+71       ubuntu       0.0    0.0    head
+72       ubuntu       0.0    0.0    bash
+73       ubuntu       0.0    0.0    awk
+Search by 1) name, 2) PID, 0) back: 1
+Enter the process name to search for: sleep
+PID      USER         %CPU   %MEM   COMMAND
+10       root         0.0    0.0    sleep
+13       ubuntu       0.0    0.0    sleep
+
+===== SYSTEM HEALTH MONITOR =====
+1. Display system information
+2. Monitor CPU utilization
+3. Monitor memory utilization
+4. Monitor disk utilization
+5. View and search running processes
+6. Terminate a process
+7. Generate system health report
+8. View activity history
+9. Clear activity log
+10. Exit
+Enter your choice (1-10): 5
+----- Top 15 processes by CPU -----
+PID      USER         %CPU   %MEM   COMMAND
+17       ubuntu       0.0    0.1    python3
+18       ubuntu       0.0    0.0    bash
+1        root         0.0    0.0    bash
+10       root         0.0    0.0    sleep
+13       ubuntu       0.0    0.0    sleep
+16       root         0.0    0.0    runuser
+81       ubuntu       0.0    0.0    ps
+82       ubuntu       0.0    0.0    head
+83       ubuntu       0.0    0.0    bash
+84       ubuntu       0.0    0.0    awk
+Search by 1) name, 2) PID, 0) back: 2
+Enter the PID to search for: 13
+PID      USER         %CPU   %MEM   COMMAND
+13       ubuntu       0.0    0.0    sleep
+
+===== SYSTEM HEALTH MONITOR =====
+1. Display system information
+2. Monitor CPU utilization
+3. Monitor memory utilization
+4. Monitor disk utilization
+5. View and search running processes
+6. Terminate a process
+7. Generate system health report
+8. View activity history
+9. Clear activity log
+10. Exit
+Enter your choice (1-10): 6
+Enter the PID to terminate: 1
+ERROR: bash (PID 1) is a protected system process.
+
+===== SYSTEM HEALTH MONITOR =====
+1. Display system information
+2. Monitor CPU utilization
+3. Monitor memory utilization
+4. Monitor disk utilization
+5. View and search running processes
+6. Terminate a process
+7. Generate system health report
+8. View activity history
+9. Clear activity log
+10. Exit
+Enter your choice (1-10): 6
+Enter the PID to terminate: 10
+ERROR: Permission denied: PID 10 belongs to root.
+
+===== SYSTEM HEALTH MONITOR =====
+1. Display system information
+2. Monitor CPU utilization
+3. Monitor memory utilization
+4. Monitor disk utilization
+5. View and search running processes
+6. Terminate a process
+7. Generate system health report
+8. View activity history
+9. Clear activity log
+10. Exit
+Enter your choice (1-10): 6
+Enter the PID to terminate: 13
+Terminate sleep (PID 13)? (y/n): n
+Cancelled.
+
+===== SYSTEM HEALTH MONITOR =====
+1. Display system information
+2. Monitor CPU utilization
+3. Monitor memory utilization
+4. Monitor disk utilization
+5. View and search running processes
+6. Terminate a process
+7. Generate system health report
+8. View activity history
+9. Clear activity log
+10. Exit
+Enter your choice (1-10): 6
+Enter the PID to terminate: 13
+Terminate sleep (PID 13)? (y/n): y
+Process 13 terminated.
+
+===== SYSTEM HEALTH MONITOR =====
+1. Display system information
+2. Monitor CPU utilization
+3. Monitor memory utilization
+4. Monitor disk utilization
+5. View and search running processes
+6. Terminate a process
+7. Generate system health report
+8. View activity history
+9. Clear activity log
+10. Exit
+Enter your choice (1-10): 7
+Enter the directory for the report (Enter = ./reports): /home/ubuntu/demo/reports
+Report saved to /home/ubuntu/demo/reports/health_report_20261125_101812.txt
+
+===== SYSTEM HEALTH MONITOR =====
+1. Display system information
+2. Monitor CPU utilization
+3. Monitor memory utilization
+4. Monitor disk utilization
+5. View and search running processes
+6. Terminate a process
+7. Generate system health report
+8. View activity history
+9. Clear activity log
+10. Exit
+Enter your choice (1-10): 99
+ERROR: Invalid option. Enter a number from 1 to 10.
+
+===== SYSTEM HEALTH MONITOR =====
+1. Display system information
+2. Monitor CPU utilization
+3. Monitor memory utilization
+4. Monitor disk utilization
+5. View and search running processes
+6. Terminate a process
+7. Generate system health report
+8. View activity history
+9. Clear activity log
+10. Exit
+Enter your choice (1-10): 8
+----- Activity History -----
+[2026-11-25 10:17:30] [INFO] Displayed system information
+[2026-11-25 10:17:34] [INFO] Checked CPU usage: 2% (threshold 80%)
+[2026-11-25 10:17:37] [INFO] Checked memory usage: 12% (threshold 10%)
+[2026-11-25 10:17:37] [WARNING] Memory usage 12% is above the threshold of 10%
+[2026-11-25 10:17:40] [ERROR] Invalid threshold entered: 'abc'
+[2026-11-25 10:17:43] [INFO] Checked disk usage (threshold 2%)
+[2026-11-25 10:17:43] [WARNING] / is at 2% (threshold 2%)
+[2026-11-25 10:17:43] [WARNING] /etc/hosts is at 2% (threshold 2%)
+[2026-11-25 10:17:45] [INFO] Viewed the running processes
+[2026-11-25 10:17:48] [INFO] Process search for 'sleep' found a match
+[2026-11-25 10:17:50] [INFO] Viewed the running processes
+[2026-11-25 10:17:53] [INFO] Process search for '13' found a match
+[2026-11-25 10:17:56] [ERROR] Terminate refused: bash (PID 1) is protected
+[2026-11-25 10:17:59] [ERROR] Terminate refused: PID 10 belongs to root
+[2026-11-25 10:18:04] [INFO] Terminate cancelled for sleep (PID 13)
+[2026-11-25 10:18:09] [INFO] Terminated process sleep (PID 13)
+[2026-11-25 10:18:13] [INFO] Health report saved to /home/ubuntu/demo/reports/health_report_20261125_101812.txt
+[2026-11-25 10:18:14] [ERROR] Invalid menu option: '99'
+
+===== SYSTEM HEALTH MONITOR =====
+1. Display system information
+2. Monitor CPU utilization
+3. Monitor memory utilization
+4. Monitor disk utilization
+5. View and search running processes
+6. Terminate a process
+7. Generate system health report
+8. View activity history
+9. Clear activity log
+10. Exit
+Enter your choice (1-10): 9
+Clear the activity log? (y/n): n
+Cancelled.
+
+===== SYSTEM HEALTH MONITOR =====
+1. Display system information
+2. Monitor CPU utilization
+3. Monitor memory utilization
+4. Monitor disk utilization
+5. View and search running processes
+6. Terminate a process
+7. Generate system health report
+8. View activity history
+9. Clear activity log
+10. Exit
+Enter your choice (1-10): 10
+Goodbye.

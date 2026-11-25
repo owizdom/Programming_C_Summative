@@ -1,0 +1,21 @@
+[2026-11-25 10:17:30] [INFO] Displayed system information
+[2026-11-25 10:17:34] [INFO] Checked CPU usage: 2% (threshold 80%)
+[2026-11-25 10:17:37] [INFO] Checked memory usage: 12% (threshold 10%)
+[2026-11-25 10:17:37] [WARNING] Memory usage 12% is above the threshold of 10%
+[2026-11-25 10:17:40] [ERROR] Invalid threshold entered: 'abc'
+[2026-11-25 10:17:43] [INFO] Checked disk usage (threshold 2%)
+[2026-11-25 10:17:43] [WARNING] / is at 2% (threshold 2%)
+[2026-11-25 10:17:43] [WARNING] /etc/hosts is at 2% (threshold 2%)
+[2026-11-25 10:17:45] [INFO] Viewed the running processes
+[2026-11-25 10:17:48] [INFO] Process search for 'sleep' found a match
+[2026-11-25 10:17:50] [INFO] Viewed the running processes
+[2026-11-25 10:17:53] [INFO] Process search for '13' found a match
+[2026-11-25 10:17:56] [ERROR] Terminate refused: bash (PID 1) is protected
+[2026-11-25 10:17:59] [ERROR] Terminate refused: PID 10 belongs to root
+[2026-11-25 10:18:04] [INFO] Terminate cancelled for sleep (PID 13)
+[2026-11-25 10:18:09] [INFO] Terminated process sleep (PID 13)
+[2026-11-25 10:18:13] [INFO] Health report saved to /home/ubuntu/demo/reports/health_report_20261125_101812.txt
+[2026-11-25 10:18:14] [ERROR] Invalid menu option: '99'
+[2026-11-25 10:18:16] [INFO] Viewed the activity history
+[2026-11-25 10:18:19] [INFO] Clearing the activity log was cancelled
+[2026-11-25 10:18:21] [INFO] Program exited
