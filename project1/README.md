@@ -2,7 +2,7 @@
 
 An Arduino Uno counts the people inside a room with a capacity of 5. One button records an entry and one records an exit. A 16x2 LCD shows the count and the free places. The green LED stays on while there is space and the red LED turns on when the room is full.
 
-Tinkercad circuit: https://www.tinkercad.com/things/5d9aW9toPk2
+Tinkercad circuit: https://www.tinkercad.com/things/5d9aW9toPk2-smart-occupancy-monitoring-and-access-control-system
 
 ![The circuit running in the Tinkercad simulator](circuit.jpg)
 
