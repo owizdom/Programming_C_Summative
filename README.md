@@ -2,6 +2,8 @@
 
 Five projects: an Arduino occupancy monitor simulated in Tinkercad, a Linux system health monitor in bash, and three C programs built on structures, pointers, dynamic memory, function pointers, file handling and POSIX threads.
 
+Video demo of all five projects: https://youtu.be/HafejqGvr8U
+
 ## Projects
 
 | Project | Folder |

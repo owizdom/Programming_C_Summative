@@ -21,7 +21,7 @@ It needs `top`, `ps`, `free`, `df` and `uptime`, which come with the `procps` an
 
 ## Screenshots
 
-Taken in a real Ubuntu 24.04 terminal as a normal user, one menu option per screen.
+Taken in an Ubuntu 24.04 terminal as a normal user, one menu option per screen.
 
 | Screen | Shows |
 |---|---|
